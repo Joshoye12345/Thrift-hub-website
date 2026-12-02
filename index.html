@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uni Thrift Hub — Thrift Smart. Look Sharp.</title>
+<meta name="description" content="Affordable preloved fashion for Nigerian students. Shop one-of-one thrift tops, jeans, jackets, shoes, bags and accessories — quality checked and delivered to campus.">
+<meta name="theme-color" content="#8b6f52">
+<meta property="og:title" content="Uni Thrift Hub — Thrift Smart. Look Sharp.">
+<meta property="og:description" content="One-of-one thrift clothing for Nigerian students. Quality checked, affordable, delivered to campus.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%238b6f52'/%3E%3Ctext x='50' y='68' font-size='52' font-family='Poppins,sans-serif' font-weight='700' fill='%23faf7f2' text-anchor='middle'%3EU%3C/text%3E%3C/svg%3E">
+<script>
+  // Set theme before paint to avoid flash
+  (function(){
+    try{
+      var t = localStorage.getItem('uth_theme');
+      if(!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    }catch(e){}
+  })();
+</script>
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg:#faf7f2;
+  --surface:#ffffff;
+  --surface-2:#f3ece2;
+  --text:#241c17;
+  --muted:#7b6b5d;
+  --border:#e7ddcf;
+  --primary:#8b6f52;
+  --primary-600:#755c43;
+  --on-primary:#ffffff;
+  --accent:#c2814a;
+  --accent-soft:#f7e9d7;
+  --caramel-text:#a25f28;
+  --nav-bg:rgba(250,247,242,.85);
+  --shadow:0 14px 40px -18px rgba(74,52,32,.30);
+  --shadow-sm:0 6px 18px -10px rgba(74,52,32,.35);
+  --radius:20px;
+}
+[data-theme="dark"]{
+  --bg:#141010;
+  --surface:#1d1715;
+  --surface-2:#251e1a;
+  --text:#f6efe6;
+  --muted:#b3a294;
+  --border:#332923;
+  --primary:#c9a888;
+  --primary-600:#d8bb9e;
+  --on-primary:#1a1310;
+  --accent:#e0a866;
+  --accent-soft:#3a2b20;
+  --caramel-text:#eab77d;
+  --nav-bg:rgba(20,16,16,.85);
+  --shadow:0 14px 40px -18px rgba(0,0,0,.8);
+  --shadow-sm:0 6px 18px -10px rgba(0,0,0,.8);
+}
+
+/* ============ BASE ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  transition:background .3s ease,color .3s ease;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4,h5{font-family:'Poppins',sans-serif;line-height:1.15;margin:0 0 .5em;letter-spacing:-.02em;font-weight:700}
+p{margin:0 0 1em}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+ul{margin:0;padding:0;list-style:none}
+::selection{background:var(--accent);color:#1a1310}
+
+.container{width:min(1180px,100% - 2rem);margin-inline:auto}
+.section{padding:clamp(2.5rem,6vw,4.5rem) 0}
+.eyebrow{font-family:'Poppins',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--caramel-text);margin-bottom:.6rem}
+.lead{color:var(--muted);font-size:clamp(1rem,2.2vw,1.1rem);max-width:58ch}
+.tiny{font-size:.78rem;color:var(--muted);margin:.5rem 0 0}
+.center{text-align:center}
+.skip{position:absolute;left:-9999px;top:0;background:var(--primary);color:var(--on-primary);padding:.7rem 1.2rem;border-radius:0 0 12px 0;z-index:200}
+.skip:focus{left:0}
+
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.8rem 1.5rem;border-radius:999px;border:1px solid transparent;
+  font-family:'Poppins',sans-serif;font-weight:600;font-size:.92rem;
+  cursor:pointer;transition:transform .22s ease,background .22s ease,box-shadow .22s ease,color .22s ease,border-color .22s ease;
+  white-space:nowrap;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
+.btn-primary:hover{background:var(--primary-600);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.btn-accent{background:var(--accent);color:#241505}
+.btn-accent:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm);filter:brightness(1.05)}
+.btn-ghost{background:transparent;border-color:var(--border);color:var(--text)}
+.btn-ghost:hover{background:var(--surface-2);transform:translateY(-2px)}
+.btn.full{width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+
+/* ============ NAVBAR ============ */
+.nav{position:sticky;top:0;z-index:80;background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav-inner{display:flex;align-items:center;gap:.75rem;height:66px}
+.logo{display:flex;align-items:center;gap:.55rem;font-family:'Poppins',sans-serif;font-weight:800;font-size:1.08rem;letter-spacing:-.03em;flex-shrink:0}
+.logo .dot{width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.nav-links{display:flex;gap:.2rem;margin:0 auto}
+.nav-links a{padding:.5rem .9rem;border-radius:999px;font-size:.9rem;font-weight:500;color:var(--muted);transition:.2s}
+.nav-links a:hover{color:var(--text);background:var(--surface-2)}
+.nav-links a.active{color:var(--text);background:var(--surface-2);font-weight:600}
+.nav-actions{display:flex;align-items:center;gap:.5rem}
+.icon-btn{
+  width:42px;height:42px;display:grid;place-items:center;border-radius:50%;
+  border:1px solid var(--border);background:var(--surface);color:var(--text);
+  cursor:pointer;transition:.2s;position:relative;font-size:1.05rem;line-height:1;
+}
+.icon-btn:hover{background:var(--surface-2);transform:translateY(-1px)}
+.cart-badge{
+  position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;
+  border-radius:999px;background:var(--accent);color:#241505;
+  font-size:.68rem;font-weight:700;font-family:'Poppins',sans-serif;
+  display:grid;place-items:center;border:2px solid var(--bg);
+}
+.mobile-toggle{display:none}
+.mobile-nav{display:none;border-top:1px solid var(--border);overflow:hidden;max-height:0;transition:max-height .3s ease}
+.mobile-nav.open{max-height:280px}
+.mobile-nav a{display:block;padding:.85rem 1rem;font-weight:500;border-bottom:1px solid var(--border)}
+.mobile-nav a:last-child{border-bottom:0}
+
+/* ============ HERO ============ */
+.hero{position:relative;overflow:hidden;padding:clamp(1.5rem,5vw,3rem) 0 clamp(2.5rem,6vw,4.5rem)}
+.hero::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:var(--accent-soft);filter:blur(70px);opacity:.75;top:-120px;right:-100px;z-index:0}
+.hero-grid{position:relative;z-index:1;display:grid;gap:2rem;align-items:center;grid-template-columns:1fr}
+.hero h1{font-size:clamp(2.4rem,8vw,4.1rem);font-weight:800;margin-bottom:.4em}
+.hero h1 .hl{color:var(--caramel-text);position:relative;white-space:nowrap}
+.hero .lead{margin-bottom:1.6rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.hero-stats{display:flex;gap:1.6rem;margin-top:2rem;flex-wrap:wrap}
+.hero-stats div strong{display:block;font-family:'Poppins',sans-serif;font-size:1.3rem;color:var(--text)}
+.hero-stats div span{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.hero-media{position:relative}
+.hero-img{border-radius:28px;overflow:hidden;aspect-ratio:4/5;box-shadow:var(--shadow);background:var(--surface-2)}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-tag{
+  position:absolute;bottom:18px;left:-10px;background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:.65rem .95rem;box-shadow:var(--shadow-sm);
+  font-family:'Poppins',sans-serif;font-size:.8rem;font-weight:600;display:flex;align-items:center;gap:.5rem;
+}
+.hero-tag .dot{width:8px;height:8px;border-radius:50%;background:#3fa86a;box-shadow:0 0 0 3px rgba(63,168,106,.2)}
+@media(min-width:900px){
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:3rem}
+}
+
+/* ============ SECTION HEADS ============ */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.sec-head h2{font-size:clamp(1.6rem,4vw,2.3rem);margin:0}
+.sec-head p{margin:.3rem 0 0;color:var(--muted);font-size:.95rem}
+
+/* ============ GRIDS ============ */
+.grid{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}
+@media(min-width:640px){.grid{gap:1.35rem;grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}}
+
+/* ============ PRODUCT CARD ============ */
+.product{
+  background:var(--surface);border:1px solid var(--border);border-radius:18px;
+  overflow:hidden;display:flex;flex-direction:column;cursor:pointer;position:relative;
+  transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
+}
+.product:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--accent)}
+.product:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.product-media{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--surface-2)}
+.product-media img{width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.4,0,.2,1)}
+.product:hover .product-media img{transform:scale(1.06)}
+.cond-chip{
+  position:absolute;left:8px;bottom:8px;font-size:.66rem;font-weight:600;font-family:'Poppins',sans-serif;
+  padding:.2rem .55rem;border-radius:999px;background:var(--surface);color:var(--caramel-text);
+  border:1px solid var(--border);backdrop-filter:blur(6px);
+}
+.soldout{
+  position:absolute;top:8px;left:8px;background:#241c17;color:#fff;
+  font-size:.64rem;font-weight:700;font-family:'Poppins',sans-serif;letter-spacing:.08em;text-transform:uppercase;
+  padding:.25rem .55rem;border-radius:999px;
+}
+[data-theme="dark"] .soldout{background:#f6efe6;color:#1a1310}
+.product.out{opacity:.62}
+.product.out .product-media img{filter:grayscale(1)}
+.product.out:hover{transform:none;box-shadow:none;border-color:var(--border)}
+.product-body{padding:.7rem .8rem .85rem;display:flex;flex-direction:column;gap:.3rem;flex:1}
+.product-name{
+  font-family:'Poppins',sans-serif;font-size:.86rem;font-weight:600;line-height:1.3;margin:0;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.3em;
+}
+.product-meta{font-size:.72rem;color:var(--muted);display:flex;gap:.4rem;align-items:center}
+.product-meta .sep{opacity:.5}
+.price{font-family:'Poppins',sans-serif;font-weight:700;color:var(--caramel-text);font-size:.98rem;margin-top:auto}
+.btn-add{
+  width:100%;margin-top:.45rem;padding:.55rem .5rem;border-radius:12px;
+  border:1px solid var(--border);background:var(--surface-2);color:var(--text);
+  font-family:'Poppins',sans-serif;font-weight:600;font-size:.78rem;cursor:pointer;transition:.2s;
+}
+.btn-add:hover:not(:disabled){background:var(--primary);color:var(--on-primary);border-color:transparent}
+.btn-add:disabled{opacity:.5;cursor:not-allowed}
+
+/* ============ CATEGORIES ============ */
+.cat-grid{display:grid;gap:.9rem;grid-template-columns:repeat(2,1fr)}
+@media(min-width:700px){.cat-grid{grid-template-columns:repeat(3,1fr);gap:1.2rem}}
+@media(min-width:1000px){.cat-grid{grid-template-columns:repeat(6,1fr)}}
+.cat{
+  position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;
+  display:block;background:var(--surface-2);box-shadow:var(--shadow-sm);
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+.cat:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.cat img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
+.cat:hover img{transform:scale(1.07)}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,12,6,.78) 0%,rgba(20,12,6,.12) 55%,transparent 100%)}
+.cat-label{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;color:#fff}
+.cat-label strong{display:block;font-family:'Poppins',sans-serif;font-size:.95rem;font-weight:700;letter-spacing:-.01em}
+.cat-label span{font-size:.7rem;opacity:.85}
+
+/* ============ WHY THRIFT ============ */
+.why-grid{display:grid;gap:1rem;grid-template-columns:1fr}
+@media(min-width:620px){.why-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.why-grid{grid-template-columns:repeat(4,1fr)}}
+.why-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;transition:.3s}
+.why-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.why-icon{
+  width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+  background:var(--accent-soft);font-size:1.4rem;margin-bottom:.9rem;
+}
+.why-card h3{font-size:1rem;margin-bottom:.35rem}
+.why-card p{font-size:.87rem;color:var(--muted);margin:0}
+
+/* ============ TESTIMONIALS ============ */
+.t-wrap{position:relative;max-width:760px;margin-inline:auto}
+.t-viewport{overflow:hidden;border-radius:24px}
+.t-track{display:flex;transition:transform .55s cubic-bezier(.4,0,.2,1)}
+.t-slide{flex:0 0 100%;padding:clamp(1.5rem,4vw,2.6rem);background:var(--surface);border:1px solid var(--border);border-radius:24px}
+.t-stars{color:var(--accent);letter-spacing:.15em;margin-bottom:.8rem;font-size:.9rem}
+.t-quote{font-size:clamp(1rem,2.4vw,1.15rem);line-height:1.65;margin-bottom:1.2rem;font-style:italic}
+.t-person{display:flex;align-items:center;gap:.75rem}
+.t-avatar{width:44px;height:44px;border-radius:50%;background:var(--accent-soft);color:var(--caramel-text);display:grid;place-items:center;font-family:'Poppins',sans-serif;font-weight:700;font-size:.9rem;flex-shrink:0}
+.t-name{font-family:'Poppins',sans-serif;font-weight:600;font-size:.9rem;margin:0}
+.t-role{font-size:.76rem;color:var(--muted);margin:0}
+.t-controls{display:flex;justify-content:center;align-items:center;gap:.75rem;margin-top:1.2rem}
+.t-dots{display:flex;gap:.4rem}
+.t-dot{width:8px;height:8px;border-radius:50%;border:0;background:var(--border);cursor:pointer;padding:0;transition:.25s}
+.t-dot.active{background:var(--accent);width:22px;border-radius:999px}
+
+/* ============ INSTAGRAM BANNER ============ */
+.ig-banner{
+  position:relative;border-radius:26px;overflow:hidden;padding:clamp(2rem,6vw,3.5rem) 1.5rem;
+  text-align:center;color:#fff;background:var(--primary);
+}
+.ig-banner::before{
+  content:"";position:absolute;inset:0;
+  background-image:url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=60');
+  background-size:cover;background-position:center;opacity:.22;mix-blend-mode:luminosity;
+}
+.ig-inner{position:relative;z-index:1}
+.ig-banner h2{font-size:clamp(1.5rem,4vw,2.2rem);color:#fff}
+.ig-banner p{color:rgba(255,255,255,.85);max-width:46ch;margin-inline:auto}
+
+/* ============ SHOP CONTROLS ============ */
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow-sm)}
+.shop-controls{display:flex;flex-direction:column;gap:.9rem;margin-bottom:1.5rem}
+.ctrl-row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
+.input, select, textarea{
+  width:100%;padding:.7rem .9rem;border-radius:14px;border:1px solid var(--border);
+  background:var(--bg);color:var(--text);font-family:inherit;font-size:.9rem;
+  transition:border-color .2s,box-shadow .2s;
+}
+.input:focus, select:focus, textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%237b6b5d' d='M6 8 0 0h12z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.2rem}
+.search-wrap{flex:1 1 220px}
+.chips{display:flex;gap:.45rem;flex-wrap:wrap}
+.chip-btn{
+  padding:.45rem .95rem;border-radius:999px;border:1px solid var(--border);
+  background:var(--bg);color:var(--muted);font-size:.82rem;font-weight:600;
+  font-family:'Poppins',sans-serif;cursor:pointer;transition:.2s;white-space:nowrap;
+}
+.chip-btn:hover{border-color:var(--accent);color:var(--text)}
+.chip-btn.active{background:var(--primary);color:var(--on-primary);border-color:transparent}
+.price-filter{flex:1 1 230px;min-width:200px}
+.price-labels{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-bottom:.25rem;font-weight:500}
+.price-labels strong{color:var(--caramel-text);font-family:'Poppins',sans-serif}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:999px;
+  background:var(--surface-2);outline:none;margin:.28rem 0;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;
+  background:var(--accent);border:3px solid var(--surface);box-shadow:0 1px 5px rgba(0,0,0,.28);cursor:pointer;
+}
+input[type=range]::-moz-range-thumb{
+  width:16px;height:16px;border-radius:50%;background:var(--accent);
+  border:3px solid var(--surface);box-shadow:0 1px 5px rgba(0,0,0,.28);cursor:pointer;
+}
+.results-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;font-size:.85rem;color:var(--muted)}
+.empty-state{
+  text-align:center;padding:3.5rem 1.5rem;border:1px dashed var(--border);
+  border-radius:var(--radius);background:var(--surface);
+}
+.empty-state .big{font-size:2.4rem;margin-bottom:.5rem}
+
+/* ============ PRODUCT DETAIL ============ */
+.pd-grid{display:grid;gap:1.8rem;grid-template-columns:1fr}
+@media(min-width:880px){.pd-grid{grid-template-columns:1fr 1fr;gap:3rem;align-items:start}}
+.pd-gallery{display:flex;flex-direction:column;gap:.7rem}
+.pd-main{border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:var(--surface-2);border:1px solid var(--border)}
+.pd-main img{width:100%;height:100%;object-fit:cover}
+.pd-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.pd-thumb{border-radius:14px;overflow:hidden;aspect-ratio:1;border:2px solid transparent;background:var(--surface-2);cursor:pointer;padding:0;transition:.2s}
+.pd-thumb img{width:100%;height:100%;object-fit:cover}
+.pd-thumb.active{border-color:var(--accent)}
+.pd-thumb:hover{opacity:.85}
+.pd-title{font-size:clamp(1.5rem,4vw,2.1rem);margin-bottom:.3rem}
+.pd-price{font-family:'Poppins',sans-serif;font-size:1.7rem;font-weight:800;color:var(--caramel-text);margin:.4rem 0 1rem}
+.spec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin:1.2rem 0}
+.spec{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:.7rem .9rem}
+.spec span{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-bottom:.15rem}
+.spec strong{font-family:'Poppins',sans-serif;font-size:.9rem}
+.pd-actions{display:flex;flex-direction:column;gap:.7rem;margin-top:1.3rem}
+.pd-note{font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:.45rem;margin-top:.9rem}
+.breadcrumb{font-size:.8rem;color:var(--muted);margin-bottom:1.3rem;display:flex;gap:.45rem;flex-wrap:wrap}
+.breadcrumb a:hover{color:var(--caramel-text)}
+.divider{height:1px;background:var(--border);margin:1.5rem 0}
+
+/* ============ ABOUT / CONTACT ============ */
+.two-col{display:grid;gap:2rem;grid-template-columns:1fr}
+@media(min-width:880px){.two-col{grid-template-columns:1fr 1fr;align-items:center;gap:3rem}}
+.img-round{border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--surface-2);box-shadow:var(--shadow-sm)}
+.img-round img{width:100%;height:100%;object-fit:cover}
+.value-list{display:grid;gap:1rem;margin-top:1.5rem}
+.value{display:flex;gap:.9rem;align-items:flex-start}
+.value .num{
+  width:36px;height:36px;flex-shrink:0;border-radius:12px;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--caramel-text);font-family:'Poppins',sans-serif;font-weight:700;font-size:.85rem;
+}
+.value h4{margin:0 0 .15rem;font-size:.95rem}
+.value p{margin:0;font-size:.86rem;color:var(--muted)}
+.field{margin-bottom:1rem}
+.field label{display:block;font-size:.82rem;font-weight:600;margin-bottom:.35rem}
+.field textarea{min-height:130px;resize:vertical}
+.err{color:#c0392b;font-size:.76rem;min-height:1.1em;display:block;margin-top:.25rem}
+[data-theme="dark"] .err{color:#ff9b8a}
+.field.invalid .input,.field.invalid textarea{border-color:#c0392b}
+.form-success{
+  background:var(--accent-soft);color:var(--caramel-text);border-radius:14px;
+  padding:.9rem 1rem;font-size:.88rem;font-weight:500;margin-bottom:1rem;
+}
+.contact-cards{display:grid;gap:.9rem;grid-template-columns:1fr}
+@media(min-width:520px){.contact-cards{grid-template-columns:repeat(2,1fr)}}
+.contact-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.1rem;transition:.25s}
+.contact-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+.contact-card .emoji{font-size:1.3rem;margin-bottom:.4rem}
+.contact-card h4{margin:0 0 .2rem;font-size:.9rem}
+.contact-card p{margin:0;font-size:.82rem;color:var(--muted);word-break:break-word}
+
+/* ============ FOOTER ============ */
+.footer{background:var(--surface-2);border-top:1px solid var(--border);padding:clamp(2rem,5vw,3rem) 0 1.5rem;margin-top:2rem}
+.footer-grid{display:grid;gap:2rem;grid-template-columns:1fr}
+@media(min-width:760px){.footer-grid{grid-template-columns:1.6fr 1fr 1fr;gap:2.5rem}}
+.footer h4{font-size:.82rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:.9rem;font-weight:700}
+.footer ul li{margin-bottom:.55rem}
+.footer ul a{font-size:.88rem;color:var(--text);opacity:.85;transition:.2s}
+.footer ul a:hover{opacity:1;color:var(--caramel-text)}
+.socials{display:flex;gap:.6rem;margin-top:1rem}
+.socials a{
+  width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:var(--surface);border:1px solid var(--border);transition:.22s;font-size:1rem;
+}
+.socials a:hover{transform:translateY(-3px);border-color:var(--accent);color:var(--caramel-text)}
+.footer-bottom{
+  margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font-size:.8rem;color:var(--muted);
+}
+
+/* ============ CART DRAWER ============ */
+.overlay{
+  position:fixed;inset:0;background:rgba(20,12,6,.5);backdrop-filter:blur(2px);
+  opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:110;
+}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);z-index:120;
+  background:var(--bg);display:flex;flex-direction:column;
+  transform:translateX(102%);transition:transform .35s cubic-bezier(.4,0,.2,1);
+  box-shadow:-20px 0 60px -24px rgba(0,0,0,.55);
+}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.2rem;border-bottom:1px solid var(--border);flex-shrink:0}
+.drawer-head h2{font-size:1.1rem;margin:0;display:flex;align-items:center;gap:.55rem}
+.pill{background:var(--accent-soft);color:var(--caramel-text);font-size:.72rem;font-weight:700;padding:.12rem .55rem;border-radius:999px;font-family:'Poppins',sans-serif}
+.drawer-body{flex:1;overflow-y:auto;padding:1rem 1.2rem;overscroll-behavior:contain}
+.drawer-foot{border-top:1px solid var(--border);padding:1rem 1.2rem 1.3rem;flex-shrink:0;display:flex;flex-direction:column;gap:.55rem}
+.total-row{display:flex;justify-content:space-between;align-items:baseline;font-family:'Poppins',sans-serif}
+.total-row span{font-size:.9rem;color:var(--muted)}
+.total-row strong{font-size:1.35rem;color:var(--caramel-text);font-weight:800}
+.cart-item{display:grid;grid-template-columns:70px 1fr auto;gap:.8rem;padding:.8rem 0;border-bottom:1px solid var(--border)}
+.cart-item:last-child{border-bottom:0}
+.cart-item img{width:70px;height:88px;object-fit:cover;border-radius:12px;background:var(--surface-2)}
+.ci-name{font-family:'Poppins',sans-serif;font-size:.85rem;font-weight:600;margin:0 0 .15rem;line-height:1.3}
+.ci-meta{font-size:.74rem;color:var(--muted);margin:0 0 .35rem}
+.ci-price{font-family:'Poppins',sans-serif;font-weight:700;font-size:.86rem;color:var(--caramel-text);margin:0 0 .45rem}
+.qty{display:inline-flex;align-items:center;gap:.1rem;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:var(--surface)}
+.qty button{width:26px;height:26px;border:0;background:transparent;cursor:pointer;font-size:.95rem;line-height:1;display:grid;place-items:center;transition:.15s}
+.qty button:hover{background:var(--surface-2)}
+.qty span{min-width:22px;text-align:center;font-size:.8rem;font-weight:600}
+.ci-remove{
+  border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:1.1rem;
+  width:28px;height:28px;border-radius:50%;display:grid;place-items:center;transition:.2s;align-self:start;
+}
+.ci-remove:hover{background:var(--surface-2);color:#c0392b}
+.cart-empty{text-align:center;padding:2.5rem 1rem;color:var(--muted)}
+.cart-empty .big{font-size:2.6rem;margin-bottom:.6rem}
+.cart-empty h3{font-size:1rem;color:var(--text);margin-bottom:.35rem}
+.cart-empty p{font-size:.85rem;margin-bottom:1.2rem}
+
+/* ============ TOAST ============ */
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);
+  background:var(--text);color:var(--bg);padding:.75rem 1.2rem;border-radius:999px;
+  font-size:.85rem;font-weight:500;z-index:200;transition:transform .35s cubic-bezier(.4,0,.2,1);
+  box-shadow:var(--shadow);max-width:calc(100% - 2rem);text-align:center;
+}
+.toast.show{transform:translate(-50%,0)}
+
+/* ============ ANIMATIONS ============ */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* ============ RESPONSIVE NAV ============ */
+@media(max-width:880px){
+  .nav-links{display:none}
+  .mobile-toggle{display:grid}
+  .mobile-nav{display:block}
+}
+@media(max-width:400px){
+  .logo{font-size:.95rem}
+  .icon-btn{width:38px;height:38px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ================= NAVBAR ================= -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#/" class="logo" aria-label="Uni Thrift Hub home">
+      <span class="dot" aria-hidden="true"></span>Uni Thrift Hub
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#/" data-nav="home">Home</a>
+      <a href="#/shop" data-nav="shop">Shop</a>
+      <a href="#/about" data-nav="about">About</a>
+      <a href="#/contact" data-nav="contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <span id="themeIcon" aria-hidden="true">🌙</span>
+      </button>
+      <button class="icon-btn" id="cartToggle" aria-label="Open cart" title="Open cart">
+        <span aria-hidden="true">🛍️</span>
+        <span class="cart-badge" id="cartBadge" hidden>0</span>
+      </button>
+      <button class="icon-btn mobile-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span aria-hidden="true">☰</span>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <a href="#/" data-nav="home">Home</a>
+    <a href="#/shop" data-nav="shop">Shop</a>
+    <a href="#/about" data-nav="about">About</a>
+    <a href="#/contact" data-nav="contact">Contact</a>
+  </nav>
+</header>
+
+<!-- ================= MAIN ================= -->
+<main id="main"></main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:.8rem">
+          <span class="dot" aria-hidden="true"></span>Uni Thrift Hub
+        </div>
+        <p style="font-size:.88rem;color:var(--muted);max-width:38ch">
+          Student-run thrift clothing for Nigerian campuses. One-of-one pieces, quality checked,
+          priced for real life. Thrift smart, look sharp.
+        </p>
+        <div class="socials">
+          <a href="https://www.instagram.com/unithrifthub/" target="_blank" rel="noopener" aria-label="Uni Thrift Hub on Instagram">📷</a>
+          <a href="https://wa.me/2349033819619" target="_blank" rel="noopener" aria-label="Chat with Uni Thrift Hub on WhatsApp">💬</a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#/">Home</a></li>
+          <li><a href="#/shop">Shop All</a></li>
+          <li><a href="#/about">Our Story</a></li>
+          <li><a href="#/contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#/shop">Tops &amp; Tees</a></li>
+          <li><a href="#/shop">Jeans &amp; Pants</a></li>
+          <li><a href="#/shop">Jackets &amp; Hoodies</a></li>
+          <li><a href="#/shop">Shoes, Bags &amp; Accessories</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Uni Thrift Hub. All rights reserved.</span>
+      <span>Made in Nigeria 🇳🇬 · Prices in ₦</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= CART DRAWER ================= -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+  <div class="drawer-head">
+    <h2>Your Cart <span class="pill" id="cartDrawerCount">0</span></h2>
+    <button class="icon-btn" data-close-cart aria-label="Close cart">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot">
+    <div class="total-row"><span>Total</span><strong id="cartTotal">₦0</strong></div>
+    <p class="tiny" style="margin:0">Every item is one-of-one. Delivery is arranged on WhatsApp.</p>
+    <button class="btn btn-primary full" id="checkoutBtn" data-checkout>Checkout on WhatsApp</button>
+    <button class="btn btn-ghost full" data-close-cart>Continue shopping</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================================
+   UNI THRIFT HUB — single-file storefront
+   -------------------------------------------------------------------------
+   EDIT YOUR PRODUCTS in the PRODUCTS block below.
+   Each product: id, name, price, category, size, condition, images, desc, inStock
+   ========================================================================= */
+
+const WHATSAPP_NUMBER = '2349033819619';
+const INSTAGRAM_URL   = 'https://www.instagram.com/unithrifthub/';
+
+const money = n => '₦' + Number(n).toLocaleString('en-NG');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---- Unsplash placeholder helper (swap these for your own photos later) ---- */
+const PHOTO = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=70`;
+
+const FALLBACK_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800">
+     <rect width="100%" height="100%" fill="#e9ddcd"/>
+     <text x="50%" y="50%" font-family="Poppins,sans-serif" font-size="30" fill="#a08e78" text-anchor="middle">Uni Thrift Hub</text>
+   </svg>`
+);
+window.imgFallback = function(img){ img.onerror = null; img.src = FALLBACK_IMG; };
+
+/* =========================
+   IMAGE POOLS (by category)
+   Replace these IDs with your own photo URLs when ready.
+   ========================= */
+const POOLS = {
+  Tops: [
+    'photo-1521572163474-6864f9cf17ab','photo-1503341504253-dff4815485f1',
+    'photo-1583743814966-8936f5b7be1a','photo-1576566588028-4147f3842f27',
+    'photo-1596755094514-f87e34085b2c','photo-1598033129183-c4f50c736f10',
+    'photo-1618354691373-d851c5c3a990','photo-1541099649105-f69ad21f3246'
+  ],
+  Jeans: [
+    'photo-1542272604-787c3835535d','photo-1576995853123-5a10305d93c0',
+    'photo-1547949003-9792a18a2601','photo-1475178626620-a4d074967452',
+    'photo-1602293589930-45aad59ba3ab','photo-1473966968600-fa801b869a1a',
+    'photo-1584370848010-d7fe6bc767ec','photo-1565084888279-aca607ecce0c'
+  ],
+  Jackets: [
+    'photo-1551028719-00167b16eac5','photo-1591047139829-d91aecb6caea',
+    'photo-1556821840-3a63f95609a7','photo-1620799140408-edc6dcb6d633',
+    'photo-1520975916090-3105956dac38','photo-1544022613-e87ca75a784a',
+    'photo-1592878904946-b3cd8ae243d0','photo-1578681994506-b8f463449011'
+  ],
+  Shoes: [
+    'photo-1549298916-b41d501d3772','photo-1595950653106-6c9ebd614d3a',
+    'photo-1600185365483-26d7a4cc7519','photo-1608231387042-66d1773070a5',
+    'photo-1595341888016-a392ef81b7de','photo-1560769629-975ec94e6a86',
+    'photo-1543163521-1bf539c55dd2','photo-1542291026-7eec264c27ff'
+  ],
+  Bags: [
+    'photo-1553062407-98eeb64c6a62','photo-1548036328-c9fa89d128fa',
+    'photo-1584917865442-de89df76afd3','photo-1590874103328-eac38a683ce7',
+    'photo-1594223274512-ad4803739b7c','photo-1560343090-f0409e92791a',
+    'photo-1594633312681-425c7b97ccd1','photo-1591561954557-26941169b49e'
+  ],
+  Accessories: [
+    'photo-1588850561407-ed78c282e89b','photo-1521369909029-2afed882baee',
+    'photo-1523170335258-f5ed11844a49','photo-1524805444758-089113d48a6d',
+    'photo-1511499767150-a48a237f0083','photo-1572635196237-14b3f281503f',
+    'photo-1514327605112-b887c0e61c0a','photo-1611085583191-a3b181a88401'
+  ]
+};
+
+/* =========================
+   PRODUCT DATA — 100 items
+   ========================= */
+let _id = 0;
+function p(name, price, category, size, condition, desc, inStock = true){
+  const id = ++_id;
+  const pool = POOLS[category] || POOLS.Tops;
+  return {
+    id, name, price, category, size, condition, desc, inStock,
+    stock: 1, // thrift items are one-of-one
+    images: [ pool[id % pool.length], pool[(id + 3) % pool.length], pool[(id + 5) % pool.length] ].map(PHOTO)
+  };
+}
+
+const PRODUCTS = [
+  /* ---------- TOPS & TEES (1–20) ---------- */
+  p('Oversized Graphic Tee', 4500, 'Tops', 'M', 'Good', 'Bold vintage print on a soft cotton tee — the perfect slouchy fit for lectures and hangouts.'),
+  p('Vintage Band Tee', 6000, 'Tops', 'L', 'Like New', 'Faded 90s band print with a single-stitch hem. Zero cracks, all character.'),
+  p('Cropped Ribbed Top', 3000, 'Tops', 'S', 'Good', 'Stretchy ribbed knit that sits just right with high-waist jeans.'),
+  p('Nike Dri-FIT Tee', 5500, 'Tops', 'L', 'Good', 'Breathable sport tee for gym days and errand runs. Light wear at the collar.'),
+  p('Striped Polo Shirt', 4000, 'Tops', 'M', 'Like New', 'Clean preppy polo in navy and cream stripes. No stains, no pilling.'),
+  p('Flannel Overshirt', 7000, 'Tops', 'XL', 'Good', 'Thick brushed flannel — layer it open over a tee or button it up.'),
+  p('Y2K Baby Tee', 3500, 'Tops', 'S', 'Like New', 'Tiny fitted tee with a nostalgic print. Absolute throwback energy.', false),
+  p('Adidas Originals Tee', 6500, 'Tops', 'M', 'Good', 'Classic trefoil tee in cream. Small logo, big fit.'),
+  p('Linen Button-Up Shirt', 5000, 'Tops', 'L', 'Like New', 'Lightweight linen blend made for Lagos heat. Crisp collar, no flaws.'),
+  p('Distressed Graphic Tee', 3800, 'Tops', 'M', 'Fair', 'Well-loved tee with intentional distressing — soft as anything.'),
+  p('Tommy Hilfiger Polo', 8500, 'Tops', 'S', 'Like New', 'Authentic flag-logo polo. Barely worn and still holding its shape.'),
+  p('Vintage Rugby Shirt', 7500, 'Tops', 'L', 'Good', 'Heavyweight rugby jersey with a contrast collar. Proper old-school.'),
+  p('Mesh Football Jersey', 5000, 'Tops', 'XL', 'Good', 'Breathable mesh jersey with an oversized fit — perfect for match days.'),
+  p('Ribbed Tank Top', 2500, 'Tops', 'S', 'Good', 'Basic ribbed tank that goes with everything. Light stretch.'),
+  p('Carhartt Pocket Tee', 7000, 'Tops', 'M', 'Good', 'Workwear pocket tee in thick cotton that holds its shape wash after wash.'),
+  p('Silk Cami Top', 4200, 'Tops', 'S', 'Like New', 'Delicate satin cami for dress-up days. No pulls or marks.'),
+  p('Oversized Hooded Tee', 5500, 'Tops', 'L', 'Fair', 'Faded black hooded tee with soft wear — pure comfort.'),
+  p('Vintage Wash Shirt', 4800, 'Tops', 'M', 'Good', 'Sun-faded button-up with a lived-in feel. Great open or closed.'),
+  p('Champion Reverse Weave Tee', 6800, 'Tops', 'XL', 'Good', 'Thick reverse-weave cotton with a small chest logo. Built to last.'),
+  p('Lace Trim Blouse', 3200, 'Tops', 'M', 'Fair', 'Pretty lace-trim blouse — a little wear at the cuff, still gorgeous.'),
+
+  /* ---------- JEANS & PANTS (21–38) ---------- */
+  p('Baggy Blue Jeans', 8000, 'Jeans', '32', 'Good', 'Proper baggy fit in a classic mid-blue wash. Skater energy.'),
+  p("Levi's 501 Straight Jeans", 12000, 'Jeans', '32', 'Like New', 'The original straight-leg. Button fly, zero fading, no rips.', false),
+  p('Vintage Mom Jeans', 9500, 'Jeans', '28', 'Good', 'High waist, tapered leg — the thrift classic everyone wants.'),
+  p('Black Skinny Jeans', 5500, 'Jeans', '30', 'Fair', 'Stretch skinny jeans in washed black. Honest wear at the knees.'),
+  p('Cargo Pants', 8500, 'Jeans', '32', 'Like New', 'Utility cargos with six pockets. Streetwear staple, barely worn.'),
+  p('Wide-Leg Denim', 9000, 'Jeans', '30', 'Good', 'Wide leg with a raw hem and strong drape. Made for chunky sneakers.', false),
+  p('Dickies Work Pants', 7500, 'Jeans', '34', 'Good', 'Tough twill work pants with a straight leg. Broken in perfectly.'),
+  p('Ripped Denim Jeans', 6500, 'Jeans', '30', 'Fair', 'Distressed at the knees with a light wash. Edgy and comfy.'),
+  p('High-Waist Straight Jeans', 8500, 'Jeans', '26', 'Like New', 'Clean straight leg, high rise. No fading, no stretch marks.'),
+  p('Grey Sweatpants', 4500, 'Jeans', 'M', 'Good', 'Heavyweight fleece sweatpants with an elastic cuff. Lounging sorted.'),
+  p('Corduroy Trousers', 6000, 'Jeans', '32', 'Good', 'Warm caramel corduroy with a relaxed straight leg.'),
+  p("Levi's 550 Relaxed Jeans", 11000, 'Jeans', '34', 'Good', 'Relaxed-fit Levi\'s with a soft fade. Authentic vintage feel.'),
+  p('Denim Jorts', 4000, 'Jeans', '32', 'Good', 'Cut-off denim shorts with a raw hem. Campus heat essential.'),
+  p('Parachute Pants', 9500, 'Jeans', 'M', 'Like New', 'Lightweight parachute pants with adjustable cuffs. Y2K to the core.'),
+  p('Pleated Chinos', 5000, 'Jeans', '32', 'Fair', 'Pleated-front chinos — smart enough for presentations.'),
+  p('Vintage Stonewash Jeans', 7800, 'Jeans', '30', 'Good', 'Stonewashed denim with a lived-in fade. Straight and easy.'),
+  p('Track Pants', 5500, 'Jeans', 'L', 'Good', 'Side-stripe track pants in black. Sporty and comfortable.'),
+  p('Patchwork Denim Jeans', 10000, 'Jeans', '32', 'Like New', 'One-of-one patchwork denim. No two pairs like it, ever.'),
+
+  /* ---------- JACKETS & HOODIES (39–56) ---------- */
+  p('Vintage Denim Jacket', 14000, 'Jackets', 'M', 'Good', 'Classic trucker jacket with a beautiful fade. The one everyone asks about.'),
+  p('Leather Biker Jacket', 22000, 'Jackets', 'L', 'Like New', 'Genuine leather biker with silver hardware. Heavy, warm, iconic.', false),
+  p('Nike Hoodie', 9500, 'Jackets', 'L', 'Good', 'Grey Nike pullover hoodie with an embroidered logo. Soft fleece inside.'),
+  p('Adidas Track Jacket', 10500, 'Jackets', 'M', 'Good', 'Three-stripe track jacket in navy. Zip works perfectly.'),
+  p('Champion Hoodie', 8500, 'Jackets', 'XL', 'Fair', 'Reverse-weave Champion hoodie with honest wear and maximum cosiness.'),
+  p('Oversized Bomber Jacket', 12000, 'Jackets', 'L', 'Like New', 'Boxy bomber with ribbed cuffs. Clean, modern and warm.'),
+  p('Varsity Letterman Jacket', 18000, 'Jackets', 'M', 'Good', 'Wool body, leather sleeves, chenille patches. Proper vintage.', false),
+  p('Sherpa-Lined Denim Jacket', 16000, 'Jackets', 'L', 'Good', 'Denim outside, sherpa inside. Harmattan-proof.'),
+  p('Windbreaker Jacket', 7000, 'Jackets', 'M', 'Fair', 'Colour-block windbreaker — light wear at the zip pull, still water-resistant.'),
+  p('Grey Zip-Up Hoodie', 6500, 'Jackets', 'L', 'Good', 'Basic zip-up in heather grey. Deep pockets, strong zip.'),
+  p('Puffer Jacket', 15000, 'Jackets', 'XL', 'Like New', 'Puffed up and seriously warm. No leaks, no flat panels.'),
+  p('Faux Fur Coat', 20000, 'Jackets', 'M', 'Good', 'Statement faux fur coat in caramel. Soft, thick, head-turning.'),
+  p('Vintage Harrington Jacket', 13000, 'Jackets', 'L', 'Good', 'Check-lined Harrington with a tartan inner. Timeless.'),
+  p('Fleece Zip Jacket', 17000, 'Jackets', 'M', 'Like New', 'Cosy branded fleece with a full zip. Warm and barely worn.'),
+  p('Cropped Denim Jacket', 11000, 'Jackets', 'S', 'Good', 'Cropped trucker fit that sits right at the waist.'),
+  p('Oversized Blazer', 9000, 'Jackets', 'L', 'Like New', 'Slouchy single-breasted blazer. Throw it over anything.'),
+  p('Retro Shell Jacket', 14500, 'Jackets', 'M', 'Good', 'Retro colour-block shell jacket. Lightweight and windproof.'),
+  p('Knitted Cardigan', 7500, 'Jackets', 'M', 'Fair', 'Chunky knit cardigan with wood-look buttons. Soft pilling only.'),
+
+  /* ---------- SHOES & SNEAKERS (57–72) ---------- */
+  p('Nike Air Force 1 (Preloved)', 22000, 'Shoes', '42', 'Good', 'Clean white AF1s with light creasing. Soles still solid.'),
+  p('Adidas Stan Smith', 15000, 'Shoes', '41', 'Like New', 'Classic white leather Stan Smiths. Minimal wear, no scuffs.'),
+  p('Vintage Leather Boots', 18000, 'Shoes', '43', 'Good', 'Broken-in leather boots with a sturdy sole. Pure character.'),
+  p('Converse Chuck Taylor', 9000, 'Shoes', '42', 'Fair', 'High-top Chucks with honest wear — the more faded, the better.'),
+  p('New Balance 574', 16000, 'Shoes', '43', 'Good', 'Grey suede 574s. Comfy, clean and very wearable.'),
+  p('Vans Old Skool', 11000, 'Shoes', '41', 'Good', 'Black and white Old Skool with light sole wear.'),
+  p('Nike Air Max 90', 24000, 'Shoes', '44', 'Like New', 'Infrared Air Max 90s. Barely worn, air unit fully intact.', false),
+  p('Chunky Platform Sneakers', 12500, 'Shoes', '39', 'Good', 'Platform sneakers that add height and attitude.'),
+  p('White Canvas Sneakers', 6000, 'Shoes', '40', 'Fair', 'Simple canvas sneakers. Some discolouration, plenty of life left.'),
+  p('Chelsea Boots', 14000, 'Shoes', '42', 'Good', 'Suede Chelsea boots with elastic gussets. Smart-casual sorted.'),
+  p('Reebok Classic', 10000, 'Shoes', '43', 'Good', 'White leather Reebok Classics. Clean, comfy, iconic.'),
+  p('Strappy Heeled Sandals', 5500, 'Shoes', '38', 'Like New', 'Barely worn strappy heels. Perfect for dinners and events.'),
+  p('Birkenstock Slides', 8000, 'Shoes', '41', 'Good', 'Moulded footbed slides. Broken in exactly the way you want.'),
+  p('Retro Running Sneakers', 13000, 'Shoes', '44', 'Good', 'Retro runner silhouette in cream and green. Very comfortable.'),
+  p('Leather Loafers', 9500, 'Shoes', '42', 'Like New', 'Penny loafers in dark brown leather. Minimal creasing.'),
+  p('Suede Ankle Boots', 16500, 'Shoes', '40', 'Good', 'Soft suede ankle boots with a block heel.'),
+
+  /* ---------- BAGS (73–86) ---------- */
+  p('Crossbody Bag', 5500, 'Bags', 'One Size', 'Good', 'Compact crossbody with an adjustable strap. Everyday carry sorted.'),
+  p('Canvas Tote Bag', 3000, 'Bags', 'One Size', 'Like New', 'Thick canvas tote — books, laptop, market runs. Holds everything.'),
+  p('Vintage Leather Shoulder Bag', 12000, 'Bags', 'One Size', 'Good', 'Genuine leather shoulder bag with a beautiful patina.', false),
+  p('Mini Backpack', 6500, 'Bags', 'One Size', 'Good', 'Small backpack with three compartments. Ideal for campus.', false),
+  p('Nike Duffel Bag', 8500, 'Bags', 'One Size', 'Fair', 'Roomy duffel with a worn zip — still strong and gym-ready.'),
+  p('Woven Raffia Bag', 4500, 'Bags', 'One Size', 'Like New', 'Handwoven raffia bag. Light, summery and one-of-one.'),
+  p('Bum Bag / Waist Bag', 4000, 'Bags', 'One Size', 'Good', 'Hands-free waist bag with a sturdy zip. Festival essential.'),
+  p('Structured Handbag', 9000, 'Bags', 'One Size', 'Good', 'Structured top-handle bag in caramel. Keeps its shape well.'),
+  p('Denim Shoulder Bag', 5000, 'Bags', 'One Size', 'Like New', 'Upcycled denim shoulder bag. Zero wear, all attitude.'),
+  p('Bucket Bag', 7500, 'Bags', 'One Size', 'Good', 'Soft bucket bag with a drawstring close. Roomy and slouchy.'),
+  p('Laptop Backpack', 7000, 'Bags', 'One Size', 'Fair', 'Padded laptop backpack fits up to 15 inches. Some wear on the straps.'),
+  p('Clutch Purse', 3500, 'Bags', 'One Size', 'Like New', 'Slim clutch for nights out. Clean lining, no marks.'),
+  p('Mesh Market Tote', 2500, 'Bags', 'One Size', 'Good', 'Stretchy mesh tote that folds into nothing. Great for market days.'),
+  p('Sling Crossbody Pack', 6000, 'Bags', 'One Size', 'Good', 'Crossbody sling pack with quick-access pockets.'),
+
+  /* ---------- ACCESSORIES (87–100) ---------- */
+  p('Baseball Cap', 2500, 'Accessories', 'One Size', 'Good', 'Washed cotton cap with an adjustable strap. Broken-in brim.'),
+  p('Classic Leather Belt', 3500, 'Accessories', 'M', 'Good', 'Genuine leather belt with a simple buckle. No cracking.'),
+  p('Vintage Analog Watch', 8500, 'Accessories', 'One Size', 'Like New', 'Quartz analog watch with a leather strap. Keeping perfect time.', false),
+  p('Retro Sunglasses', 3000, 'Accessories', 'One Size', 'Good', 'Tortoiseshell frames with UV lenses. A few micro-scratches.'),
+  p('Knit Beanie', 2000, 'Accessories', 'One Size', 'Like New', 'Ribbed knit beanie in soft acrylic. Warm without the itch.'),
+  p('Bucket Hat', 2800, 'Accessories', 'One Size', 'Good', 'Cotton bucket hat with a structured brim. Streetwear staple.'),
+  p('Silk Neck Scarf', 3200, 'Accessories', 'One Size', 'Like New', 'Printed silk scarf — wear it on your neck, hair or bag.'),
+  p('Chain Necklace', 4000, 'Accessories', 'One Size', 'Good', 'Chunky silver-tone chain. No tarnishing, strong clasp.'),
+  p('Branded Cap', 3500, 'Accessories', 'One Size', 'Fair', 'Worn-in branded cap with real character. Faded just right.'),
+  p('Woven Straw Hat', 3800, 'Accessories', 'One Size', 'Good', 'Wide-brim straw hat. Perfect for beach days and shoots.'),
+  p('Leather Card Holder', 2600, 'Accessories', 'One Size', 'Good', 'Slim leather card holder with four slots.'),
+  p('Statement Earrings', 2200, 'Accessories', 'One Size', 'Like New', 'Bold statement earrings, never worn. Lightweight.'),
+  p('Canvas Web Belt', 2400, 'Accessories', 'L', 'Fair', 'Web belt with a metal buckle. Adjustable, tough, simple.'),
+  p('Aviator Sunglasses', 4500, 'Accessories', 'One Size', 'Like New', 'Classic aviators with clean lenses and no scratches.', false)
+];
+
+const CATEGORIES = [
+  { name:'Tops',        label:'Tops & Tees',        img: POOLS.Tops[0] },
+  { name:'Jeans',       label:'Jeans & Pants',      img: POOLS.Jeans[0] },
+  { name:'Jackets',     label:'Jackets & Hoodies',  img: POOLS.Jackets[0] },
+  { name:'Shoes',       label:'Shoes & Sneakers',   img: POOLS.Shoes[0] },
+  { name:'Bags',        label:'Bags',               img: POOLS.Bags[0] },
+  { name:'Accessories', label:'Accessories',        img: POOLS.Accessories[0] }
+];
+
+/* =========================================================================
+   APP STATE
+   ========================================================================= */
+const main = document.getElementById('main');
+const els = {
+  cartBody: document.getElementById('cartBody'),
+  cartTotal: document.getElementById('cartTotal'),
+  cartBadge: document.getElementById('cartBadge'),
+  cartDrawerCount: document.getElementById('cartDrawerCount'),
+  drawer: document.getElementById('cartDrawer'),
+  overlay: document.getElementById('overlay'),
+  toast: document.getElementById('toast'),
+  checkoutBtn: document.getElementById('checkoutBtn'),
+  mobileNav: document.getElementById('mobileNav'),
+  menuToggle: document.getElementById('menuToggle')
+};
+
+let cart = loadCart();
+const shopState = { q:'', cat:'All', size:'All', min:2000, max:25000, sort:'newest' };
+
+/* =========================================================================
+   CART
+   ========================================================================= */
+function loadCart(){
+  try {
+    const raw = JSON.parse(localStorage.getItem('uth_cart') || '[]');
+    if(!Array.isArray(raw)) return [];
+    return raw.filter(l => l && typeof l.id === 'number')
+              .map(l => ({ id:l.id, qty: Math.max(1, Math.min(1, l.qty || 1)) }));
+  } catch(e){ return []; }
+}
+function saveCart(){
+  try { localStorage.setItem('uth_cart', JSON.stringify(cart)); } catch(e){}
+  updateCartBadge();
+}
+function cartLines(){
+  return cart.map(l => {
+    const p = PRODUCTS.find(x => x.id === l.id);
+    return p ? { ...l, p } : null;
+  }).filter(Boolean);
+}
+function cartTotal(){ return cartLines().reduce((s, l) => s + l.p.price * l.qty, 0); }
+function cartCount(){ return cart.reduce((s, l) => s + l.qty, 0); }
+
+function updateCartBadge(){
+  const n = cartCount();
+  els.cartBadge.hidden = n === 0;
+  els.cartBadge.textContent = n;
+  els.cartDrawerCount.textContent = n;
+}
+
+function addToCart(id){
+  const p = PRODUCTS.find(x => x.id === id);
+  if(!p) return;
+  if(!p.inStock){ toast('Sorry — this piece is sold out 💔'); return; }
+
+  const line = cart.find(l => l.id === id);
+  if(line){
+    toast('Only 1 available — this piece is one-of-one 💛');
+    return;
+  }
+  cart.push({ id, qty: 1 });
+  saveCart();
+  renderCart();
+  openCart();
+  toast(`${p.name} added to cart ✨`);
+}
+
+function changeQty(id, delta){
+  const line = cart.find(l => l.id === id);
+  if(!line) return;
+  const p = PRODUCTS.find(x => x.id === id);
+  const max = (p && p.stock) || 1;
+  if(delta > 0 && line.qty >= max){
+    toast('Only 1 in stock — thrift pieces are one-of-one 💛');
+    return;
+  }
+  line.qty = Math.max(1, Math.min(max, line.qty + delta));
+  saveCart();
+  renderCart();
+}
+
+function removeFromCart(id){
+  cart = cart.filter(l => l.id !== id);
+  saveCart();
+  renderCart();
+  toast('Item removed from cart');
+}
+
+function renderCart(){
+  const lines = cartLines();
+
+  if(!lines.length){
+    els.cartBody.innerHTML = `
+      <div class="cart-empty">
+        <div class="big">🛍️</div>
+        <h3>Your cart is empty</h3>
+        <p>Nothing here yet — go find your next favourite piece.</p>
+        <a href="#/shop" class="btn btn-primary" data-close-cart>Shop the rack</a>
+      </div>`;
+    els.cartTotal.textContent = money(0);
+    els.checkoutBtn.disabled = true;
+    updateCartBadge();
+    return;
+  }
+
+  els.cartBody.innerHTML = lines.map(({ p, qty }) => `
+    <div class="cart-item">
+      <img src="${p.images[0]}" alt="${esc(p.name)}" loading="lazy" onerror="imgFallback(this)">
+      <div>
+        <p class="ci-name">${esc(p.name)}</p>
+        <p class="ci-meta">Size ${esc(p.size)} · ${esc(p.condition)}</p>
+        <p class="ci-price">${money(p.price)}</p>
+        <div class="qty">
+          <button data-qty="-1" data-id="${p.id}" aria-label="Decrease quantity of ${esc(p.name)}">−</button>
+          <span aria-live="polite">${qty}</span>
+          <button data-qty="1" data-id="${p.id}" aria-label="Increase quantity of ${esc(p.name)}">+</button>
+        </div>
+      </div>
+      <button class="ci-remove" data-remove="${p.id}" aria-label="Remove ${esc(p.name)} from cart">✕</button>
+    </div>
+  `).join('');
+
+  els.cartTotal.textContent = money(cartTotal());
+  els.checkoutBtn.disabled = false;
+  updateCartBadge();
+}
+
+function openCart(){
+  els.drawer.classList.add('open');
+  els.overlay.classList.add('open');
+  els.drawer.setAttribute('aria-hidden','false');
+  document.body.style.overflow = 'hidden';
+}
+function closeCart(){
+  els.drawer.classList.remove('open');
+  els.overlay.classList.remove('open');
+  els.drawer.setAttribute('aria-hidden','true');
+  document.body.style.overflow = '';
+}
+
+function checkoutWhatsApp(){
+  const lines = cartLines();
+  if(!lines.length) return;
+
+  const items = lines.map((l, i) =>
+    `${i + 1}. ${l.p.name} — Size ${l.p.size} — Qty ${l.qty} — ${money(l.p.price * l.qty)}`
+  ).join('\n');
+
+  const msg =
+    `Hi Uni Thrift Hub! 👋 I'd like to place an order:\n\n${items}\n\n` +
+    `Total: ${money(cartTotal())}\n\n` +
+    `My name:\nDelivery address (campus & hostel):`;
+
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+}
+
+/* =========================================================================
+   TOAST
+   ========================================================================= */
+let toastTimer;
+function toast(msg){
+  els.toast.textContent = msg;
+  els.toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2600);
+}
+
+/* =========================================================================
+   REVEAL ANIMATIONS
+   ========================================================================= */
+let revealObserver;
+function observeReveals(){
+  const items = document.querySelectorAll('.reveal:not(.in)');
+  if(!('IntersectionObserver' in window)){
+    items.forEach(el => el.classList.add('in'));
+    return;
+  }
+  if(!revealObserver){
+    revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  }
+  items.forEach(el => revealObserver.observe(el));
+}
+
+/* =========================================================================
+   REUSABLE COMPONENTS
+   ========================================================================= */
+function productCard(prod){
+  return `
+  <article class="product ${prod.inStock ? '' : 'out'}" data-open="${prod.id}"
+           tabindex="0" role="button" aria-label="View ${esc(prod.name)}">
+    <div class="product-media">
+      <img src="${prod.images[0]}" alt="${esc(prod.name)} — preloved ${esc(prod.category.toLowerCase())} in ${esc(prod.condition)} condition"
+           loading="lazy" onerror="imgFallback(this)">
+      ${prod.inStock ? '' : '<span class="soldout">Sold Out</span>'}
+      <span class="cond-chip">${esc(prod.condition)}</span>
+    </div>
+    <div class="product-body">
+      <h3 class="product-name">${esc(prod.name)}</h3>
+      <div class="product-meta"><span>Size ${esc(prod.size)}</span><span class="sep">·</span><span>${esc(prod.category)}</span></div>
+      <div class="price">${money(prod.price)}</div>
+      <button class="btn-add" data-add="${prod.id}" ${prod.inStock ? '' : 'disabled'}>
+        ${prod.inStock ? 'Add to Cart' : 'Sold Out'}
+      </button>
+    </div>
+  </article>`;
+}
+
+/* =========================================================================
+   PAGE: HOME
+   ========================================================================= */
+function renderHome(){
+  const newArrivals = [...PRODUCTS].sort((a,b) => b.id - a.id).filter(x => x.inStock).slice(0, 4);
+
+  main.innerHTML = `
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <p class="eyebrow">Preloved · One-of-one · Campus-ready</p>
+        <h1>Thrift Smart.<br><span class="hl">Look Sharp.</span></h1>
+        <p class="lead">
+          Affordable preloved fashion for Nigerian students. Every piece is hand-picked,
+          quality checked and completely one-of-one — so nobody else on campus will have your fit.
+        </p>
+        <div class="hero-cta">
+          <a href="#/shop" class="btn btn-primary">Shop Now →</a>
+          <a href="#/about" class="btn btn-ghost">Our story</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>100+</strong><span>One-off pieces</span></div>
+          <div><strong>₦2k+</strong><span>Starting price</span></div>
+          <div><strong>24h</strong><span>Campus delivery</span></div>
+        </div>
+      </div>
+      <div class="hero-media reveal">
+        <div class="hero-img">
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=75"
+               alt="Stylish student wearing a thrifted streetwear outfit" onerror="imgFallback(this)">
+        </div>
+        <div class="hero-tag"><span class="dot" aria-hidden="true"></span>Fresh drops every week</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">Just landed</p>
+          <h2>New Arrivals</h2>
+          <p>Hand-picked this week. Once it's gone, it's gone for good.</p>
+        </div>
+        <a href="#/shop" class="btn btn-ghost">View all →</a>
+      </div>
+      <div class="grid">
+        ${newArrivals.map(productCard).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">Browse</p>
+          <h2>Shop by Category</h2>
+          <p>Find your fit, fast.</p>
+        </div>
+      </div>
+      <div class="cat-grid">
+        ${CATEGORIES.map((c, i) => `
+          <a class="cat reveal" href="#/shop" data-goto-cat="${c.name}" style="transition-delay:${i * 40}ms">
+            <img src="${PHOTO(c.img)}" alt="${esc(c.label)} — thrift collection" loading="lazy" onerror="imgFallback(this)">
+            <div class="cat-label">
+              <strong>${esc(c.label)}</strong>
+              <span>${PRODUCTS.filter(x => x.category === c.name).length} pieces</span>
+            </div>
+          </a>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">The perks</p>
+          <h2>Why Thrift With Us</h2>
+          <p>Good for your wardrobe. Good for your wallet. Good for the planet.</p>
+        </div>
+      </div>
+      <div class="why-grid">
+        ${[
+          ['💸','Affordable Prices','Every piece is priced between ₦2,000 and ₦25,000 — real student budget energy, no compromise on style.'],
+          ['✨','One-of-One Pieces','Thrift means nobody else has your exact item. Your fit stays yours, always.'],
+          ['🔍','Quality Checked','Every item is inspected for stains, tears and zips before it ever hits the site.'],
+          ['🛵','Fast Campus Delivery','Order on WhatsApp and get your pieces delivered to your hostel within 24 hours.']
+        ].map(([icon, title, text], i) => `
+          <div class="why-card reveal" style="transition-delay:${i * 60}ms">
+            <div class="why-icon" aria-hidden="true">${icon}</div>
+            <h3>${title}</h3>
+            <p>${text}</p>
+          </div>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head reveal" style="justify-content:center;text-align:center">
+        <div>
+          <p class="eyebrow">Real students, real fits</p>
+          <h2>What They're Saying</h2>
+        </div>
+      </div>
+      <div class="t-wrap reveal">
+        <div class="t-viewport">
+          <div class="t-track" id="tTrack">
+            ${[
+              ['Adaeze O.','UNILAG · 300L','I ordered a denim jacket on WhatsApp at 9pm and it got to my hostel the next afternoon. The condition was exactly as described. Already planning my next order.'],
+              ['Tunde A.','OAU · 200L','Finally a thrift plug that actually posts real photos. The Nike hoodie I got is my most-worn piece — and it cost less than one new tee.'],
+              ['Chiamaka N.','UNIBEN · 400L','The one-of-one thing is real. My friends keep asking where I got my cargo pants and I keep saying the same place. Uni Thrift Hub never misses.'],
+              ['Ibrahim S.','ABU Zaria · 100L','As a fresher I had zero budget for clothes. Got three tees and a pair of jeans for under ₦20k and they all fit perfectly.'],
+              ['Blessing E.','UNIPORT · 300L','Quality checked is not a joke — everything came clean and exactly like the pictures. The packaging was cute too.']
+            ].map(([name, role, quote]) => `
+              <div class="t-slide">
+                <div class="t-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <p class="t-quote">“${quote}”</p>
+                <div class="t-person">
+                  <div class="t-avatar" aria-hidden="true">${name.charAt(0)}</div>
+                  <div>
+                    <p class="t-name">${name}</p>
+                    <p class="t-role">${role}</p>
+                  </div>
+                </div>
+              </div>`).join('')}
+          </div>
+        </div>
+        <div class="t-controls">
+          <button class="icon-btn" id="tPrev" aria-label="Previous testimonial">←</button>
+          <div class="t-dots" id="tDots"></div>
+          <button class="icon-btn" id="tNext" aria-label="Next testimonial">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="ig-banner reveal">
+        <div class="ig-inner">
+          <p class="eyebrow" style="color:rgba(255,255,255,.75)">@unithrifthub</p>
+          <h2>New drops drop on Instagram first.</h2>
+          <p>Follow us for fresh arrivals, fit inspo and first dibs on one-of-one pieces before they hit the site.</p>
+          <a href="${INSTAGRAM_URL}" target="_blank" rel="noopener" class="btn btn-accent">Follow on Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>`;
+
+  initTestimonials();
+}
+
+/* ---- Testimonials carousel ---- */
+function initTestimonials(){
+  const track = document.getElementById('tTrack');
+  if(!track) return;
+  const dotsWrap = document.getElementById('tDots');
+  const total = track.children.length;
+  let index = 0;
+
+  dotsWrap.innerHTML = Array.from({ length: total }, (_, i) =>
+    `<button class="t-dot ${i === 0 ? 'active' : ''}" data-dot="${i}" aria-label="Go to testimonial ${i + 1}"></button>`
+  ).join('');
+
+  const go = i => {
+    index = (i + total) % total;
+    track.style.transform = `translateX(-${index * 100}%)`;
+    dotsWrap.querySelectorAll('.t-dot').forEach((d, k) => d.classList.toggle('active', k === index));
+  };
+
+  dotsWrap.addEventListener('click', e => {
+    const dot = e.target.closest('[data-dot]');
+    if(dot) go(+dot.dataset.dot);
+  });
+  document.getElementById('tPrev').addEventListener('click', () => go(index - 1));
+  document.getElementById('tNext').addEventListener('click', () => go(index + 1));
+
+  clearInterval(window._tTimer);
+  window._tTimer = setInterval(() => go(index + 1), 6000);
+}
+
+/* =========================================================================
+   PAGE: SHOP
+   ========================================================================= */
+function sizeSortKey(s){
+  const order = ['XS','S','M','L','XL','XXL','One Size'];
+  const i = order.indexOf(s);
+  if(i > -1) return i;
+  const n = parseInt(s, 10);
+  return isNaN(n) ? 999 : 100 + n;
+}
+
+function renderShop(){
+  const sizes = [...new Set(PRODUCTS.map(x => x.size))].sort((a, b) => sizeSortKey(a) - sizeSortKey(b));
+
+  main.innerHTML = `
+  <section class="section">
+    <div class="container">
+      <header class="reveal" style="margin-bottom:1.8rem">
+        <p class="eyebrow">Shop</p>
+        <h1 style="font-size:clamp(1.9rem,5vw,2.8rem)">The Thrift Rack</h1>
+        <p class="lead">Every piece is one-of-one. When it's gone, it's gone — no restocks, no repeats.</p>
+      </header>
+
+      <div class="panel shop-controls reveal">
+        <div class="ctrl-row">
+          <div class="search-wrap">
+            <label class="tiny" for="shopSearch" style="display:block;margin-bottom:.3rem">Search</label>
+            <input class="input" type="search" id="shopSearch" placeholder="Search tees, jeans, jackets…" value="${esc(shopState.q)}" aria-label="Search products">
+          </div>
+          <div style="flex:0 1 190px">
+            <label class="tiny" for="shopSort" style="display:block;margin-bottom:.3rem">Sort by</label>
+            <select id="shopSort" aria-label="Sort products">
+              <option value="newest" ${shopState.sort === 'newest' ? 'selected' : ''}>Newest first</option>
+              <option value="low" ${shopState.sort === 'low' ? 'selected' : ''}>Price: low to high</option>
+              <option value="high" ${shopState.sort === 'high' ? 'selected' : ''}>Price: high to low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="chips" role="group" aria-label="Filter by category">
+          ${['All', ...CATEGORIES.map(c => c.name)].map(c => `
+            <button class="chip-btn ${shopState.cat === c ? 'active' : ''}" data-cat="${c}">${c === 'All' ? 'All items' : c}</button>
+          `).join('')}
+        </div>
+
+        <div class="ctrl-row">
+          <div style="flex:0 1 160px">
+            <label class="tiny" for="shopSize" style="display:block;margin-bottom:.3rem">Size</label>
+            <select id="shopSize" aria-label="Filter by size">
+              <option value="All">All sizes</option>
+              ${sizes.map(s => `<option value="${esc(s)}" ${shopState.size === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="price-filter">
+            <div class="price-labels">
+              <span>Price range</span>
+              <strong id="priceLabel">${money(shopState.min)} – ${money(shopState.max)}</strong>
+            </div>
+            <input type="range" id="priceMin" min="2000" max="25000" step="500" value="${shopState.min}" aria-label="Minimum price">
+            <input type="range" id="priceMax" min="2000" max="25000" step="500" value="${shopState.max}" aria-label="Maximum price">
+          </div>
+
+          <button class="btn btn-ghost" id="resetFilters" style="align-self:flex-end">Reset</button>
+        </div>
+      </div>
+
+      <div class="results-bar">
+        <span id="shopCount"></span>
+        <span class="tiny" style="margin:0">All prices in Nigerian Naira (₦)</span>
+      </div>
+
+      <div class="grid" id="shopGrid"></div>
+    </div>
+  </section>`;
+
+  renderShopGrid();
+}
+
+function renderShopGrid(){
+  const grid = document.getElementById('shopGrid');
+  const countEl = document.getElementById('shopCount');
+  if(!grid) return;
+
+  let list = PRODUCTS.filter(prod => {
+    const q = shopState.q.trim().toLowerCase();
+    const matchQ = !q || prod.name.toLowerCase().includes(q) ||
+                   prod.category.toLowerCase().includes(q) ||
+                   prod.desc.toLowerCase().includes(q) ||
+                   prod.condition.toLowerCase().includes(q);
+    const matchCat = shopState.cat === 'All' || prod.category === shopState.cat;
+    const matchSize = shopState.size === 'All' || prod.size === shopState.size;
+    const matchPrice = prod.price >= shopState.min && prod.price <= shopState.max;
+    return matchQ && matchCat && matchSize && matchPrice;
+  });
+
+  if(shopState.sort === 'low')  list.sort((a, b) => a.price - b.price);
+  if(shopState.sort === 'high') list.sort((a, b) => b.price - a.price);
+  if(shopState.sort === 'newest') list.sort((a, b) => b.id - a.id);
+
+  countEl.textContent = `${list.length} item${list.length === 1 ? '' : 's'} found`;
+
+  if(!list.length){
+    grid.innerHTML = `
+      <div class="empty-state" style="grid-column:1/-1">
+        <div class="big">🔍</div>
+        <h3 style="margin-bottom:.3rem">No pieces match those filters</h3>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:1.2rem">
+          Try widening your price range or clearing the size filter — new drops land every week.
+        </p>
+        <button class="btn btn-primary" id="clearFromEmpty">Clear filters</button>
+      </div>`;
+    const btn = document.getElementById('clearFromEmpty');
+    if(btn) btn.addEventListener('click', resetFilters);
+    return;
+  }
+
+  grid.innerHTML = list.map(productCard).join('');
+}
+
+function resetFilters(){
+  shopState.q = '';
+  shopState.cat = 'All';
+  shopState.size = 'All';
+  shopState.min = 2000;
+  shopState.max = 25000;
+  shopState.sort = 'newest';
+  renderShop();
+}
+
+/* =========================================================================
+   PAGE: PRODUCT DETAIL
+   ========================================================================= */
+function renderProduct(id){
+  const prod = PRODUCTS.find(x => x.id === id);
+  if(!prod){ render404(); return; }
+
+  const related = PRODUCTS.filter(x => x.category === prod.category && x.id !== prod.id && x.inStock).slice(0, 4);
+
+  main.innerHTML = `
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="#/">Home</a> <span>/</span>
+        <a href="#/shop">Shop</a> <span>/</span>
+        <span>${esc(prod.name)}</span>
+      </nav>
+
+      <div class="pd-grid">
+        <div class="pd-gallery reveal">
+          <div class="pd-main">
+            <img id="pdMainImg" src="${prod.images[0]}" alt="${esc(prod.name)} — preloved ${esc(prod.category.toLowerCase())}" onerror="imgFallback(this)">
+          </div>
+          <div class="pd-thumbs">
+            ${prod.images.map((src, i) => `
+              <button class="pd-thumb ${i === 0 ? 'active' : ''}" data-thumb="${i}" aria-label="View image ${i + 1} of ${esc(prod.name)}">
+                <img src="${src}" alt="${esc(prod.name)} photo ${i + 1}" loading="lazy" onerror="imgFallback(this)">
+              </button>`).join('')}
+          </div>
+        </div>
+
+        <div class="reveal">
+          <p class="eyebrow">${esc(prod.category)} · ${esc(prod.condition)}</p>
+          <h1 class="pd-title">${esc(prod.name)}</h1>
+          <div class="pd-price">${money(prod.price)}</div>
+          <p style="color:var(--muted)">${esc(prod.desc)}</p>
+
+          <div class="spec-grid">
+            <div class="spec"><span>Size</span><strong>${esc(prod.size)}</strong></div>
+            <div class="spec"><span>Condition</span><strong>${esc(prod.condition)}</strong></div>
+            <div class="spec"><span>Category</span><strong>${esc(prod.category)}</strong></div>
+            <div class="spec"><span>Availability</span><strong>${prod.inStock ? 'In stock — 1 only' : 'Sold out'}</strong></div>
+          </div>
+
+          <div class="pd-actions">
+            <button class="btn btn-primary full" data-add="${prod.id}" ${prod.inStock ? '' : 'disabled'}>
+              ${prod.inStock ? 'Add to Cart' : 'Sold Out'}
+            </button>
+            <a class="btn btn-ghost full" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi Uni Thrift Hub! I'd like to ask about the "${prod.name}" (${money(prod.price)}).`)}"
+               target="_blank" rel="noopener">Ask about this item on WhatsApp</a>
+          </div>
+
+          <p class="pd-note">🔍 Quality checked &nbsp;·&nbsp; 🧼 Cleaned before delivery &nbsp;·&nbsp; 🛵 Campus delivery within 24h</p>
+
+          <div class="divider"></div>
+          <p class="tiny">
+            Because every thrift item is one-of-one, sizing may run slightly differently from new clothing.
+            Message us on WhatsApp for exact measurements before you buy.
+          </p>
+        </div>
+      </div>
+
+      ${related.length ? `
+      <div style="margin-top:3.5rem">
+        <div class="sec-head reveal">
+          <div>
+            <p class="eyebrow">More like this</p>
+            <h2 style="font-size:clamp(1.4rem,3.5vw,1.9rem)">You may also like</h2>
+          </div>
+          <a href="#/shop" class="btn btn-ghost">View all →</a>
+        </div>
+        <div class="grid">${related.map(productCard).join('')}</div>
+      </div>` : ''}
+    </div>
+  </section>`;
+}
+
+/* =========================================================================
+   PAGE: ABOUT
+   ========================================================================= */
+function renderAbout(){
+  main.innerHTML = `
+  <section class="section">
+    <div class="container">
+      <header class="reveal" style="max-width:60ch;margin-bottom:2.5rem">
+        <p class="eyebrow">Our story</p>
+        <h1 style="font-size:clamp(2rem,5.5vw,3rem)">Started in a hostel. Built for students.</h1>
+        <p class="lead">
+          Uni Thrift Hub is a student-run thrift clothing business serving university campuses across Nigeria.
+          We started with one bag of preloved clothes and a WhatsApp status — now we're a curated rack of
+          one-of-one pieces for students who want to look sharp without spending new-clothes money.
+        </p>
+      </header>
+
+      <div class="two-col">
+        <div class="img-round reveal">
+          <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=900&q=75"
+               alt="Racks of thrifted clothing in a secondhand store" loading="lazy" onerror="imgFallback(this)">
+        </div>
+        <div class="reveal">
+          <h2 style="font-size:clamp(1.4rem,3.5vw,1.9rem)">Why we exist</h2>
+          <p style="color:var(--muted)">
+            New clothes are expensive, and fast fashion is bad for the planet. Thrift solves both —
+            but finding good pieces takes hours of digging. We do the digging for you.
+          </p>
+          <p style="color:var(--muted)">
+            Every item on this site has been hand-picked, checked for stains, tears and working zips,
+            then photographed and described honestly. If it's marked “Fair”, it's fair. No surprises.
+          </p>
+          <div class="value-list">
+            <div class="value"><div class="num">01</div><div><h4>Affordable first</h4><p>Everything sits between ₦2,000 and ₦25,000. Style shouldn't require a loan.</p></div></div>
+            <div class="value"><div class="num">02</div><div><h4>Honest quality</h4><p>Three clear grades — Like New, Good and Fair. We never oversell a piece.</p></div></div>
+            <div class="value"><div class="num">03</div><div><h4>One-of-one always</h4><p>Thrift is naturally unique. We never restock, so your fit stays yours.</p></div></div>
+            <div class="value"><div class="num">04</div><div><h4>Sustainability matters</h4><p>Every preloved piece worn is one less item produced. Small habit, real impact.</p></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col" style="margin-top:3.5rem">
+        <div class="reveal" style="order:2">
+          <h2 style="font-size:clamp(1.4rem,3.5vw,1.9rem)">Our mission</h2>
+          <p style="color:var(--muted)">
+            To make great style accessible to every Nigerian student — and to prove that secondhand
+            doesn't mean second best.
+          </p>
+          <h2 style="font-size:clamp(1.4rem,3.5vw,1.9rem);margin-top:1.8rem">How we work</h2>
+          <p style="color:var(--muted)">
+            We source, sort and inspect in small batches. New drops go live on Instagram first, then here.
+            Orders are placed on WhatsApp, and we deliver to campuses within 24 hours.
+          </p>
+          <a href="#/shop" class="btn btn-primary" style="margin-top:.6rem">Shop the rack →</a>
+        </div>
+        <div class="img-round reveal">
+          <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=900&q=75"
+               alt="Neatly folded secondhand clothing ready for sale" loading="lazy" onerror="imgFallback(this)">
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* =========================================================================
+   PAGE: CONTACT
+   ========================================================================= */
+function renderContact(){
+  main.innerHTML = `
+  <section class="section">
+    <div class="container">
+      <header class="reveal" style="max-width:58ch;margin-bottom:2.2rem">
+        <p class="eyebrow">Contact</p>
+        <h1 style="font-size:clamp(2rem,5.5vw,3rem)">Let's talk fits.</h1>
+        <p class="lead">
+          Questions about sizing, a specific item, or delivery to your campus? Message us —
+          we usually reply within a few hours.
+        </p>
+      </header>
+
+      <div class="two-col" style="align-items:start">
+        <div class="reveal">
+          <form id="contactForm" novalidate>
+            <div id="formMsg" aria-live="polite"></div>
+
+            <div class="field" id="fieldName">
+              <label for="cName">Your name</label>
+              <input class="input" type="text" id="cName" name="name" placeholder="e.g. Adaeze Okafor" autocomplete="name">
+              <span class="err" id="errName"></span>
+            </div>
+
+            <div class="field" id="fieldEmail">
+              <label for="cEmail">Email address</label>
+              <input class="input" type="email" id="cEmail" name="email" placeholder="you@example.com" autocomplete="email">
+              <span class="err" id="errEmail"></span>
+            </div>
+
+            <div class="field" id="fieldMsg">
+              <label for="cMessage">Message</label>
+              <textarea id="cMessage" name="message" placeholder="Tell us what you're looking for…"></textarea>
+              <span class="err" id="errMessage"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary full">Send message</button>
+          </form>
+        </div>
+
+        <div class="reveal">
+          <div class="contact-cards">
+            <a class="contact-card" href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" rel="noopener">
+              <div class="emoji">💬</div>
+              <h4>WhatsApp</h4>
+              <p>+234 903 381 9619</p>
+            </a>
+            <a class="contact-card" href="${INSTAGRAM_URL}" target="_blank" rel="noopener">
+              <div class="emoji">📷</div>
+              <h4>Instagram</h4>
+              <p>@unithrifthub</p>
+            </a>
+            <div class="contact-card">
+              <div class="emoji">🛵</div>
+              <h4>Delivery</h4>
+              <p>Campus delivery within 24h of order confirmation.</p>
+            </div>
+            <div class="contact-card">
+              <div class="emoji">📍</div>
+              <h4>Based in</h4>
+              <p>Nigeria · shipping nationwide</p>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:1.2rem">
+            <h4 style="font-family:'Poppins',sans-serif;font-size:.9rem;margin:0 0 .5rem">Delivery information</h4>
+            <ul style="font-size:.85rem;color:var(--muted);display:grid;gap:.5rem">
+              <li>• <strong style="color:var(--text)">On-campus:</strong> ₦1,000 – ₦1,500, delivered within 24 hours.</li>
+              <li>• <strong style="color:var(--text)">Same city, off-campus:</strong> ₦2,000 – ₦3,000.</li>
+              <li>• <strong style="color:var(--text)">Other states:</strong> quoted on WhatsApp based on location.</li>
+              <li>• Payment via bank transfer before dispatch. Items are reserved for 12 hours.</li>
+            </ul>
+          </div>
+
+          <a class="btn btn-accent full" href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" rel="noopener" style="margin-top:1rem">
+            Chat with us on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>`;
+
+  initContactForm();
+}
+
+function initContactForm(){
+  const form = document.getElementById('contactForm');
+  if(!form) return;
+
+  const setError = (fieldId, errId, msg) => {
+    document.getElementById(fieldId).classList.toggle('invalid', !!msg);
+    document.getElementById(errId).textContent = msg || '';
+  };
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('cName').value.trim();
+    const email = document.getElementById('cEmail').value.trim();
+    const message = document.getElementById('cMessage').value.trim();
+    const msgBox = document.getElementById('formMsg');
+    msgBox.innerHTML = '';
+
+    let ok = true;
+
+    if(name.length < 2){ setError('fieldName','errName','Please enter your name.'); ok = false; }
+    else setError('fieldName','errName','');
+
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+      setError('fieldEmail','errEmail','Please enter a valid email address.'); ok = false;
+    } else setError('fieldEmail','errEmail','');
+
+    if(message.length < 10){ setError('fieldMsg','errMessage','Message should be at least 10 characters.'); ok = false; }
+    else setError('fieldMsg','errMessage','');
+
+    if(!ok){
+      msgBox.innerHTML = `<div class="form-success" style="background:var(--surface-2);color:var(--text)">Please fix the highlighted fields.</div>`;
+      return;
+    }
+
+    msgBox.innerHTML = `<div class="form-success">Thanks, ${esc(name)}! Your message has been noted. For the fastest reply, tap the WhatsApp button — we usually respond within a few hours. 💛</div>`;
+    form.reset();
+  });
+}
+
+/* =========================================================================
+   PAGE: 404
+   ========================================================================= */
+function render404(){
+  main.innerHTML = `
+  <section class="section" style="min-height:60vh;display:grid;place-items:center;text-align:center">
+    <div class="container" style="max-width:520px">
+      <div class="reveal">
+        <div style="font-size:4rem;line-height:1" aria-hidden="true">🧥</div>
+        <h1 style="font-size:clamp(2rem,6vw,3rem);margin-top:.5rem">404 — Piece not found</h1>
+        <p class="lead" style="margin-inline:auto">
+          This page must have been thrifted already. Let's get you back to the rack.
+        </p>
+        <div style="display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem">
+          <a href="#/" class="btn btn-primary">Back home</a>
+          <a href="#/shop" class="btn btn-ghost">Shop all pieces</a>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* =========================================================================
+   SEO
+   ========================================================================= */
+const SEO = {
+  home:    { t:'Uni Thrift Hub — Thrift Smart. Look Sharp.', d:'Affordable preloved fashion for Nigerian students. Shop one-of-one thrift tops, jeans, jackets, shoes, bags and accessories — quality checked and delivered to campus.' },
+  shop:    { t:'Shop Thrift Clothing — Uni Thrift Hub', d:'Browse 100 one-of-one thrift pieces: tees, jeans, jackets, sneakers, bags and accessories. Prices from ₦2,000. Filter by size, category and price.' },
+  about:   { t:'About Us — Uni Thrift Hub', d:'Uni Thrift Hub is a student-run thrift clothing business bringing affordable, quality-checked preloved fashion to Nigerian campuses.' },
+  contact: { t:'Contact — Uni Thrift Hub', d:'Get in touch with Uni Thrift Hub on WhatsApp or Instagram. Campus delivery within 24 hours across Nigeria.' },
+  notFound:{ t:'Page Not Found — Uni Thrift Hub', d:'This page could not be found. Head back to the Uni Thrift Hub shop.' }
+};
+function setSEO(key){
+  const s = SEO[key] || SEO.home;
+  document.title = s.t;
+  const meta = document.querySelector('meta[name="description"]');
+  if(meta) meta.setAttribute('content', s.d);
+}
+
+/* =========================================================================
+   ROUTER
+   ========================================================================= */
+function setActiveNav(page){
+  document.querySelectorAll('[data-nav]').forEach(a => {
+    a.classList.toggle('active', a.dataset.nav === page);
+  });
+}
+
+function router(){
+  clearInterval(window._tTimer);
+
+  const raw = location.hash.replace(/^#\/?/, '');
+  const [page, param] = raw.split('/');
+
+  closeCart();
+  els.mobileNav.classList.remove('open');
+  els.menuToggle.setAttribute('aria-expanded','false');
+
+  if(page === '' || page === 'home'){ renderHome(); setActiveNav('home'); setSEO('home'); }
+  else if(page === 'shop'){ renderShop(); setActiveNav('shop'); setSEO('shop'); }
+  else if(page === 'product'){ renderProduct(parseInt(param, 10)); setActiveNav('shop'); setSEO('shop'); }
+  else if(page === 'about'){ renderAbout(); setActiveNav('about'); setSEO('about'); }
+  else if(page === 'contact'){ renderContact(); setActiveNav('contact'); setSEO('contact'); }
+  else { render404(); setActiveNav(''); setSEO('notFound'); }
+
+  window.scrollTo(0, 0);
+  requestAnimationFrame(observeReveals);
+}
+
+/* =========================================================================
+   THEME TOGGLE
+   ========================================================================= */
+function applyTheme(theme){
+  document.documentElement.setAttribute('data-theme', theme);
+  document.getElementById('themeIcon').textContent = theme === 'dark' ? '☀️' : '🌙';
+  try { localStorage.setItem('uth_theme', theme); } catch(e){}
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute('content', theme === 'dark' ? '#141010' : '#8b6f52');
+}
+
+/* =========================================================================
+   GLOBAL EVENT DELEGATION
+   ========================================================================= */
+document.addEventListener('click', e => {
+  /* Add to cart (must run before product-card navigation) */
+  const addBtn = e.target.closest('[data-add]');
+  if(addBtn){
+    e.preventDefault();
+    e.stopPropagation();
+    addToCart(parseInt(addBtn.dataset.add, 10));
+    return;
+  }
+
+  /* Open product detail */
+  const openEl = e.target.closest('[data-open]');
+  if(openEl){
+    location.hash = '#/product/' + openEl.dataset.open;
+    return;
+  }
+
+  /* Cart quantity */
+  const qtyBtn = e.target.closest('[data-qty]');
+  if(qtyBtn){
+    changeQty(parseInt(qtyBtn.dataset.id, 10), parseInt(qtyBtn.dataset.qty, 10));
+    return;
+  }
+
+  /* Remove from cart */
+  const removeBtn = e.target.closest('[data-remove]');
+  if(removeBtn){
+    removeFromCart(parseInt(removeBtn.dataset.remove, 10));
+    return;
+  }
+
+  /* Close cart (also covers the "Shop the rack" empty-state link) */
+  const closeBtn = e.target.closest('[data-close-cart]');
+  if(closeBtn) closeCart();
+
+  /* Checkout */
+  if(e.target.closest('[data-checkout]')) checkoutWhatsApp();
+
+  /* Category chip */
+  const chip = e.target.closest('[data-cat]');
+  if(chip){
+    shopState.cat = chip.dataset.cat;
+    document.querySelectorAll('[data-cat]').forEach(c => c.classList.toggle('active', c === chip));
+    renderShopGrid();
+    return;
+  }
+
+  /* Category card on home → pre-filter shop */
+  const gotoCat = e.target.closest('[data-goto-cat]');
+  if(gotoCat){
+    shopState.cat = gotoCat.dataset.gotoCat;
+    // Let the hash change happen, then re-render shop with the filter
+    setTimeout(() => { renderShop(); }, 0);
+    return;
+  }
+
+  /* Product gallery thumbnails */
+  const thumb = e.target.closest('[data-thumb]');
+  if(thumb){
+    const mainImg = document.getElementById('pdMainImg');
+    if(mainImg){
+      const prod = PRODUCTS.find(x => x.id === parseInt(location.hash.split('/')[2], 10));
+      if(prod){
+        mainImg.src = prod.images[parseInt(thumb.dataset.thumb, 10)];
+        document.querySelectorAll('[data-thumb]').forEach(t => t.classList.toggle('active', t === thumb));
+      }
+    }
+    return;
+  }
+
+  /* Reset filters */
+  if(e.target.closest('#resetFilters')) resetFilters();
+
+  /* Cart drawer open */
+  if(e.target.closest('#cartToggle')) openCart();
+
+  /* Theme */
+  if(e.target.closest('#themeToggle')){
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+  }
+
+  /* Mobile menu */
+  if(e.target.closest('#menuToggle')){
+    const open = els.mobileNav.classList.toggle('open');
+    els.menuToggle.setAttribute('aria-expanded', String(open));
+  }
+  if(e.target.closest('#mobileNav a')){
+    els.mobileNav.classList.remove('open');
+    els.menuToggle.setAttribute('aria-expanded','false');
+  }
+
+  /* Overlay closes cart */
+  if(e.target === els.overlay) closeCart();
+});
+
+/* Keyboard activation for product cards */
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    closeCart();
+    els.mobileNav.classList.remove('open');
+    els.menuToggle.setAttribute('aria-expanded','false');
+  }
+  if((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-open]')){
+    e.preventDefault();
+    location.hash = '#/product/' + e.target.dataset.open;
+  }
+});
+
+/* Inputs: search, size, price, sort */
+document.addEventListener('input', e => {
+  if(e.target.id === 'shopSearch'){
+    shopState.q = e.target.value;
+    renderShopGrid();
+  }
+  if(e.target.id === 'priceMin'){
+    let v = parseInt(e.target.value, 10);
+    if(v > shopState.max) v = shopState.max;
+    shopState.min = v;
+    document.getElementById('priceLabel').textContent = `${money(shopState.min)} – ${money(shopState.max)}`;
+    renderShopGrid();
+  }
+  if(e.target.id === 'priceMax'){
+    let v = parseInt(e.target.value, 10);
+    if(v < shopState.min) v = shopState.min;
+    shopState.max = v;
+    document.getElementById('priceLabel').textContent = `${money(shopState.min)} – ${money(shopState.max)}`;
+    renderShopGrid();
+  }
+});
+
+document.addEventListener('change', e => {
+  if(e.target.id === 'shopSize'){
+    shopState.size = e.target.value;
+    renderShopGrid();
+  }
+  if(e.target.id === 'shopSort'){
+    shopState.sort = e.target.value;
+    renderShopGrid();
+  }
+});
+
+/* =========================================================================
+   INIT
+   ========================================================================= */
+(function init(){
+  const stored = localStorage.getItem('uth_theme');
+  applyTheme(stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+
+  updateCartBadge();
+  renderCart();
+
+  window.addEventListener('hashchange', router);
+  if(!location.hash) location.hash = '#/';
+  router();
+})();
+</script>
+</body>
+</html>
